@@ -32,5 +32,19 @@
 	<a href="<%=request.getContextPath()%>/jobrole/list">
     		View Job Roles
 	</a>
+	
+	<hr>
+
+	<h2>Job Specialization Module</h2>
+
+	<a href="<%=request.getContextPath()%>/jobspecialization/jobspecialization-form.jsp">
+    	Add Job Specialization
+	</a>
+
+	<br><br>
+
+	<a href="<%=request.getContextPath()%>/jobspecialization/list">
+    	View Job Specializations
+	</a>
 </body>
 </html>
