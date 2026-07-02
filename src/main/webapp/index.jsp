@@ -18,6 +18,19 @@
 	<a href="<%= request.getContextPath() %>/company/list">
 		View Companies
 	</a>
+	
+	<hr>
 
+	<h2>Job Roles Module</h2>
+
+	<a href="<%=request.getContextPath()%>/jobrole/jobrole-form.jsp">
+    		Add Job Role
+	</a>
+
+	<br><br>
+
+	<a href="<%=request.getContextPath()%>/jobrole/list">
+    		View Job Roles
+	</a>
 </body>
 </html>
