@@ -11,14 +11,16 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/addCompany")
+@WebServlet("/company/add")
 public class CompanyAddServlet extends HttpServlet {
 
-    private CompaniesService service;
+    private static final long serialVersionUID = 1L;
+
+    private CompaniesService companyService;
 
     @Override
     public void init() {
-        service = new CompaniesService();
+        companyService = new CompaniesService();
     }
 
     @Override
@@ -26,21 +28,15 @@ public class CompanyAddServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        String name = request.getParameter("name");
-        String description = request.getParameter("description");
-        String website = request.getParameter("website");
-        String headquarters = request.getParameter("headquarters");
-
         Companies company = new Companies();
 
-        company.setName(name);
-        company.setDescription(description);
-        company.setWebsite(website);
-        company.setHeadquarters(headquarters);
+        company.setName(request.getParameter("name"));
+        company.setDescription(request.getParameter("description"));
+        company.setWebsite(request.getParameter("website"));
+        company.setHeadquarters(request.getParameter("headquarters"));
 
-        service.addCompany(company);
+        companyService.addCompany(company);
 
-        response.sendRedirect("companies");
+        response.sendRedirect(request.getContextPath() + "/company/list");
     }
-
 }

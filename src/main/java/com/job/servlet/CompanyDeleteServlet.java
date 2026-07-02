@@ -10,14 +10,16 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/deleteCompany")
+@WebServlet("/company/delete")
 public class CompanyDeleteServlet extends HttpServlet {
 
-    private CompaniesService service;
+    private static final long serialVersionUID = 1L;
+
+    private CompaniesService companyService;
 
     @Override
     public void init() {
-        service = new CompaniesService();
+        companyService = new CompaniesService();
     }
 
     @Override
@@ -27,10 +29,8 @@ public class CompanyDeleteServlet extends HttpServlet {
 
         int id = Integer.parseInt(request.getParameter("id"));
 
-        service.deleteCompany(id);
+        companyService.deleteCompany(id);
 
-        response.sendRedirect("companies");
-
+        response.sendRedirect(request.getContextPath() + "/company/list");
     }
-
 }

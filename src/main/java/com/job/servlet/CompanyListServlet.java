@@ -1,7 +1,9 @@
 package com.job.servlet;
 
 import java.io.IOException;
+import java.util.List;
 
+import com.job.model.Companies;
 import com.job.service.CompaniesService;
 
 import jakarta.servlet.ServletException;
@@ -10,14 +12,16 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/companies")
+@WebServlet("/company/list")
 public class CompanyListServlet extends HttpServlet {
 
-    private CompaniesService service;
+    private static final long serialVersionUID = 1L;
+
+    private CompaniesService companyService;
 
     @Override
     public void init() {
-        service = new CompaniesService();
+        companyService = new CompaniesService();
     }
 
     @Override
@@ -25,10 +29,11 @@ public class CompanyListServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        service.getAllCompanies();
+        List<Companies> companies = companyService.getAllCompanies();
 
-        response.getWriter().println("Check Console for Company List");
+        request.setAttribute("companies", companies);
 
+        request.getRequestDispatcher("/company/company-list.jsp")
+                .forward(request, response);
     }
-
 }

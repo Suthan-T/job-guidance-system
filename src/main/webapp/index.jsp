@@ -2,27 +2,22 @@
 
 <!DOCTYPE html>
 <html>
-
 <head>
-<title>Company Module</title>
+	<title>Company Module</title>
 </head>
 
 <body>
+	<h1>Job Guidance System</h1><hr>
+	
+	<a href="<%= request.getContextPath() %>/company/company-form.jsp">
+		Add Company
+	</a>
 
-<h1>Job Guidance System</h1>
+	<br><br>
 
-<hr>
-
-<a href="company-form.jsp">
-Add Company
-</a>
-
-<br><br>
-
-<a href="company?action=list">
-View Companies
-</a>
+	<a href="<%= request.getContextPath() %>/company/list">
+		View Companies
+	</a>
 
 </body>
-
 </html>

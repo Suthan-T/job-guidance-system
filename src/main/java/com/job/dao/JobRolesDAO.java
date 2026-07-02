@@ -3,7 +3,10 @@ package com.job.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.job.model.JobRoles;
 import com.job.util.DBConnection;
@@ -11,7 +14,7 @@ import com.job.util.DBConnection;
 public class JobRolesDAO {
 
     //To Add/Insert Job Roles records
-    public void addJobRoles(JobRoles jobroles){
+    public boolean addJobRoles(JobRoles jobrole){
         //Companies companies=new Companies();
         String sql="INSERT INTO job_roles(company_id,title,description,industry,location) VALUES(?,?,?,?,?)";
 
@@ -19,97 +22,124 @@ public class JobRolesDAO {
             Connection con = DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql)){
 
-            ps.setInt(1,jobroles.getCid());
-            ps.setString(2,jobroles.getTitle());
-            ps.setString(3,jobroles.getDescription());
-            ps.setString(4,jobroles.getIndustry());
-            ps.setString(5,jobroles.getLocation());
+            ps.setInt(1,jobrole.getCid());
+            ps.setString(2,jobrole.getTitle());
+            ps.setString(3,jobrole.getDescription());
+            ps.setString(4,jobrole.getIndustry());
+            ps.setString(5,jobrole.getLocation());
 
-            ps.executeUpdate();
+            int row=ps.executeUpdate();
 
-            System.out.println(jobroles.getCid()+" added Job Roles");
+           return row>0;
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return false;
 
     }
 
     //To read all Job Roles Records
-    public void getAllJobRoles(){
+    public List<JobRoles> getAllJobRoles(){
         String sql="SELECT * FROM job_roles";
-
         try (
             Connection con=DBConnection.getConnection();
-            Statement st=con.createStatement();
-            ResultSet rs=st.executeQuery(sql)){
-            System.out.println("|ID|C_ID|Title|Description|Industry|Location|");
-            System.out.println("-------------------------------------------------------");
+            PreparedStatement ps=con.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery()){
+           // System.out.println("|ID|C_ID|Title|Description|Industry|Location|");
+           // System.out.println("-------------------------------------------------------");
 
+            List<JobRoles> jobrolesList= new ArrayList<>(); 
             while(rs.next()){
-                int id=rs.getInt("id");
-                int c_id=rs.getInt("company_id");
-                String title=rs.getString("title");
-                String desc=rs.getString("description");
-                String inds=rs.getString("industry");
-                String loc=rs.getString("location");
+                JobRoles jobrole = new JobRoles();
+                
+            	jobrole.setId(rs.getInt("id"));
+                jobrole.setCid(rs.getInt("company_id"));
+                jobrole.setTitle(rs.getString("title"));
+                jobrole.setDescription(rs.getString("description"));
+                jobrole.setIndustry(rs.getString("industry"));
+                jobrole.setLocation(rs.getString("location"));
 
-                System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");
+                jobrolesList.add(jobrole);
+               // System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");
             }
-            
+            return jobrolesList;
+
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return new ArrayList<>();
     }
     
     //To Read Job Roles By specific ID
-    public void getByID(int sid){
+    public JobRoles getJobRoleByID(int id){
         String sql="SELECT * FROM job_roles WHERE id=?";
 
         try(Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql)){
-               ps.setInt(1,sid);
+               ps.setInt(1,id);
                try(ResultSet rs=ps.executeQuery()){
                     if(rs.next()){
-                        int id=rs.getInt("id");
-                        int c_id=rs.getInt("company_id");
-                        String title=rs.getString("title");
-                        String desc=rs.getString("description");
-                        String inds=rs.getString("industry");
-                        String loc=rs.getString("location");
-                        System.out.println("Record Found!");
-                        System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");
+                    	JobRoles jobrole = new JobRoles();
+                    	jobrole.setId(rs.getInt("id"));
+                        jobrole.setCid(rs.getInt("company_id"));
+                        jobrole.setTitle(rs.getString("title"));
+                        jobrole.setDescription(rs.getString("description"));
+                        jobrole.setIndustry(rs.getString("industry"));
+                        jobrole.setLocation(rs.getString("location"));
+                       // System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");
+                        return jobrole;
                     }
-                    else{
-                        System.out.println("No records found!! for ID:"+sid);
-                    }
+               }
+               catch(SQLException e) {
+            	   e.printStackTrace();
                }
             }
             catch(Exception e){
                 e.printStackTrace();
             }
+        return null;
     }
     
+    //To update Job Roles
+    public boolean updateJobRole(JobRoles jobrole) {
 
+        String sql = "UPDATE job_roles SET company_id=?, title=?, description=?, industry=?, location=? WHERE id=?";
+
+        try (	Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, jobrole.getCid());
+            ps.setString(2, jobrole.getTitle());
+            ps.setString(3, jobrole.getDescription());
+            ps.setString(4, jobrole.getIndustry());
+            ps.setString(5, jobrole.getLocation());
+            ps.setInt(6, jobrole.getId());
+
+            int rows = ps.executeUpdate();
+
+            return rows > 0;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
     //To delete job roles by their ID
-    public void delete(int cid){
+    public boolean deleteJobRole(int id){
         String sql="DELETE FROM job_roles WHERE id=?";
         try (
             Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql)){
 
-            ps.setInt(1, cid);
+            ps.setInt(1, id);
             int affected=ps.executeUpdate();
-
-            if(affected>0){
-                System.out.println("Success!! Deleted Records:"+cid);
-            }
-            else{
-                System.out.println("No records matched provided ID");
-            }
+            return affected>0;
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return false;
     }
 }
