@@ -39,4 +39,12 @@ public class CompanyAddServlet extends HttpServlet {
 
         response.sendRedirect(request.getContextPath() + "/company/list");
     }
+    @Override
+    protected void doGet(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        request.getRequestDispatcher("/company/company-form.jsp")
+               .forward(request, response);
+    }
 }

@@ -13,7 +13,7 @@
 
 	<h2>Company List</h2>
 
-	<a href="<%= request.getContextPath() %>/company/company-form.jsp">Add New Company</a><br><br>
+	<a href="<%= request.getContextPath() %>/company/add">Add New Company</a><br><br>
 	
 	<table border="1">
 		<tr>
