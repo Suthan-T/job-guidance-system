@@ -1,26 +1,82 @@
-.dashboard-content{
+/* =====================================================
+   ADMIN LAYOUT
+===================================================== */
 
-    background:#f8f9fa;
+body{
 
-    min-height:100vh;
+    background:#f4f6f9;
+
+    font-family:Segoe UI,Arial,sans-serif;
 
 }
 
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
 .sidebar{
 
-    min-height:100vh;
+    background:#212529;
+
+    min-height:calc(100vh - 56px);
+
+    color:#fff;
+
+    display:flex;
+
+    flex-direction:column;
+
+    box-shadow:3px 0 10px rgba(0,0,0,.08);
+
+}
+
+.sidebar-header{
+
+    padding:25px 20px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.sidebar-header h4{
+
+    margin:0;
+
+    font-size:26px;
+
+    font-weight:600;
+
+}
+
+.sidebar .nav{
+
+    padding:15px 10px;
+
+}
+
+.sidebar .nav-item{
+
+    margin-bottom:8px;
 
 }
 
 .sidebar .nav-link{
 
-    color:white;
+    color:#d6d6d6;
 
-    padding:12px;
+    padding:12px 15px;
 
-    border-radius:8px;
+    border-radius:10px;
 
-    margin-bottom:5px;
+    transition:.25s;
+
+    font-size:16px;
+
+}
+
+.sidebar .nav-link i{
+
+    width:22px;
 
 }
 
@@ -28,44 +84,186 @@
 
     background:#0d6efd;
 
-}
+    color:#fff;
 
-.sidebar h4{
-
-    text-align:center;
+    transform:translateX(5px);
 
 }
-.dashboard-card{
+
+.sidebar .nav-link.active{
+
+    background:#0d6efd;
+
+    color:white;
+
+}
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.container-fluid.py-4{
+
+    padding:30px;
+
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card{
 
     border:none;
 
-    border-radius:12px;
+    border-radius:15px;
 
-    transition:0.3s;
-
-}
-
-.dashboard-card:hover{
-
-    transform:translateY(-5px);
-
-    box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
+    box-shadow:0 .25rem .75rem rgba(0,0,0,.08);
 
 }
+
 .card-header{
+
+    background:#fff;
+
+    font-weight:600;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table th{
+
+    white-space:nowrap;
+
+    background:#f8f9fa;
 
     font-weight:600;
 
 }
 
-.table td{
+.table td,
+
+.table th{
 
     vertical-align:middle;
 
 }
 
+.table tbody tr{
+
+    transition:.2s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8fbff;
+
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn{
+
+    border-radius:8px;
+
+}
+
+.btn-sm{
+
+    width:36px;
+
+    height:36px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* =====================================================
+   FORMS
+===================================================== */
+
+.form-control,
+
+.form-select{
+
+    border-radius:8px;
+
+}
+
+.form-control:focus{
+
+    border-color:#0d6efd;
+
+    box-shadow:0 0 0 .15rem rgba(13,110,253,.15);
+
+}
+
+.form-label{
+
+    font-weight:600;
+
+}
+
+/* =====================================================
+   BADGES
+===================================================== */
+
 .badge{
 
-    font-size:.8rem;
+    padding:7px 12px;
+
+    font-size:.75rem;
+
+}
+
+/* =====================================================
+   COMPANY
+===================================================== */
+
+.company-name{
+
+    font-size:17px;
+
+    font-weight:600;
+
+}
+
+.company-description{
+
+    color:#6c757d;
+
+    font-size:13px;
+
+}
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+.card,
+
+.btn,
+
+.nav-link{
+
+    transition:.25s;
 
 }

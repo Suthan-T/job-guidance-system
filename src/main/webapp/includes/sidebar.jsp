@@ -1,22 +1,30 @@
-<div class="sidebar bg-dark p-3">
+<div class="sidebar d-flex flex-column">
 
-    <h4 class="text-white">
+    <!-- Sidebar Header -->
 
-       <i class="bi bi-person-workspace"></i> Admin Panel
+    <div class="sidebar-header">
 
-    </h4>
+        <h4>
 
-    <hr class="text-secondary">
+            <i class="bi bi-speedometer2"></i>
 
-    <ul class="nav flex-column">
+            Admin Panel
+
+        </h4>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <ul class="nav flex-column mt-3">
 
         <li class="nav-item">
 
             <a class="nav-link"
 
-               href="<%= request.getContextPath() %>/admin/dashboard.jsp">
+               href="<%=request.getContextPath()%>/admin/dashboard.jsp">
 
-                <i class="bi bi-speedometer2"></i>
+                <i class="bi bi-house-door"></i>
 
                 Dashboard
 
@@ -28,9 +36,9 @@
 
             <a class="nav-link"
 
-               href="<%= request.getContextPath() %>/company/list">
+               href="<%=request.getContextPath()%>/company/list">
 
-                <i class="bi bi-building"></i>
+                <i class="bi bi-buildings"></i>
 
                 Companies
 
@@ -42,7 +50,7 @@
 
             <a class="nav-link"
 
-               href="<%= request.getContextPath() %>/jobrole/list">
+               href="<%=request.getContextPath()%>/jobrole/list">
 
                 <i class="bi bi-briefcase"></i>
 
@@ -56,9 +64,9 @@
 
             <a class="nav-link"
 
-               href="<%= request.getContextPath() %>/jobspecialization/list">
+               href="<%=request.getContextPath()%>/jobspecialization/list">
 
-                <i class="bi bi-journal-bookmark"></i>
+                <i class="bi bi-person-workspace"></i>
 
                 Specializations
 
@@ -66,20 +74,24 @@
 
         </li>
 
-        <li class="nav-item">
-
-            <a class="nav-link"
-
-               href="#">
-
-                <i class="bi bi-box-arrow-right"></i>
-
-                Logout
-
-            </a>
-
-        </li>
-
     </ul>
+
+    <!-- Push Logout to Bottom -->
+
+    <div class="mt-auto mb-3">
+
+        <hr class="text-secondary">
+
+        <a href="#"
+
+           class="nav-link text-danger">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            Logout
+
+        </a>
+
+    </div>
 
 </div>
