@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,7 +40,18 @@ public class JobRolesDAO {
 
     //To read all Job Roles Records
     public List<JobRoles> getAllJobRoles(){
-        String sql="SELECT * FROM job_roles";
+        String sql="SELECT\r\n"
+        		+ "jr.id,\r\n"
+        		+ "jr.company_id,\r\n"
+        		+ "c.name AS company_name,\r\n"
+        		+ "jr.title,\r\n"
+        		+ "jr.description,\r\n"
+        		+ "jr.industry,\r\n"
+        		+ "jr.location\r\n"
+        		+ "FROM job_roles jr\r\n"
+        		+ "INNER JOIN companies c\r\n"
+        		+ "ON jr.company_id = c.id\r\n"
+        		+ "ORDER BY jr.id DESC;";
         try (
             Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql);
@@ -60,6 +70,7 @@ public class JobRolesDAO {
                 jobrole.setIndustry(rs.getString("industry"));
                 jobrole.setLocation(rs.getString("location"));
 
+                jobrole.setCompanyName(rs.getString("company_name"));
                 jobrolesList.add(jobrole);
                // System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");
             }
@@ -73,8 +84,19 @@ public class JobRolesDAO {
     
     //To Read Job Roles By specific ID
     public JobRoles getJobRoleByID(int id){
-        String sql="SELECT * FROM job_roles WHERE id=?";
-
+    	String sql =
+    	        "SELECT " +
+    	        "jr.id, " +
+    	        "jr.company_id, " +
+    	        "c.name AS company_name, " +
+    	        "jr.title, " +
+    	        "jr.description, " +
+    	        "jr.industry, " +
+    	        "jr.location " +
+    	        "FROM job_roles jr " +
+    	        "INNER JOIN companies c " +
+    	        "ON jr.company_id = c.id " +
+    	        "WHERE jr.id = ?";
         try(Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql)){
                ps.setInt(1,id);
@@ -87,6 +109,7 @@ public class JobRolesDAO {
                         jobrole.setDescription(rs.getString("description"));
                         jobrole.setIndustry(rs.getString("industry"));
                         jobrole.setLocation(rs.getString("location"));
+                        jobrole.setCompanyName(rs.getString("company_name"));
                        // System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");
                         return jobrole;
                     }

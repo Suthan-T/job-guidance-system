@@ -267,3 +267,48 @@ body{
     transition:.25s;
 
 }
+/* ===========================
+   Job Role Table Styling
+=========================== */
+
+.card{
+    border-radius:16px;
+}
+
+.table thead th{
+    vertical-align:middle;
+    font-weight:600;
+    letter-spacing:.3px;
+}
+
+.table tbody td{
+    vertical-align:middle;
+    padding:16px 14px;
+}
+
+.table tbody tr:hover{
+    background:#f8fbff;
+    transition:.2s;
+}
+
+.badge{
+    font-size:.80rem;
+    font-weight:500;
+}
+
+.btn-sm{
+    width:36px;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+}
+
+.input-group-text{
+    border-radius:10px 0 0 10px;
+}
+
+.form-control{
+    border-radius:0 10px 10px 0;
+}

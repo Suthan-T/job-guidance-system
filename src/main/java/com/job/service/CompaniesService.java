@@ -29,6 +29,7 @@ public class CompaniesService {
 
     // Get All Companies
     public List<Companies> getAllCompanies() {
+    	
         return companyDAO.getAllCompanies();
     }
 
