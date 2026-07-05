@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,7 +38,17 @@ public class JobSpecializationDAO{
 
     //To read all Job Specifications
      public List<JobSpecialization> getAllJobSpecializations(){
-        String sql="SELECT * FROM job_specifications";
+        String sql="SELECT\r\n"
+        		+ "js.id,\r\n"
+        		+ "js.job_id,\r\n"
+        		+ "jr.title AS job_title,\r\n"
+        		+ "js.experience_level,\r\n"
+        		+ "js.responsibilities,\r\n"
+        		+ "js.salary_range\r\n"
+        		+ "FROM job_specifications js\r\n"
+        		+ "INNER JOIN job_roles jr\r\n"
+        		+ "ON js.job_id = jr.id\r\n"
+        		+ "ORDER BY js.id DESC;";
 
         try (
             Connection con=DBConnection.getConnection();
@@ -58,6 +67,7 @@ public class JobSpecializationDAO{
                 jobspecial.setSalary(rs.getString("salary_range"));
                 
                 jobspecializationList.add(jobspecial);
+                jobspecial.setJobTitle(rs.getString("job_title"));
                // System.out.println("|"+id+"|"+j_id+"|"+exp+"|"+resp+"|"+sala+"|");
             }
             return jobspecializationList;
@@ -70,7 +80,17 @@ public class JobSpecializationDAO{
 
     //To read job specification by ID
     public JobSpecialization getJobSpecializationById(int id){
-        String sql="SELECT * FROM job_specifications WHERE id=?";
+        String sql="SELECT js.id, js.job_id, jr.title AS job_title, js.experience_level, js.responsibilities,js.salary_range FROM job_specifications js INNER JOIN job_roles jr ON js.job_id =jr.id WHERE js.id=?";
+//        		+ "js.id,\r\n"
+//        		+ "js.job_id,\r\n"
+//        		+ "jr.title AS job_title,\r\n"
+//        		+ "js.experience_level,\r\n"
+//        		+ "js.responsibilities,\r\n"
+//        		+ "js.salary_range\r\n"
+//        		+ "FROM job_specifications js\r\n"
+//        		+ "INNER JOIN job_roles jr\r\n"
+//        		+ "ON js.job_id = jr.id\r\n"
+//        		+ "WHERE js.id = ?";
 
         try(Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql)){
@@ -83,6 +103,7 @@ public class JobSpecializationDAO{
                          jobspecial.setExperience(rs.getString("experience_level"));
                          jobspecial.setResponsibilities(rs.getString("responsibilities"));
                          jobspecial.setSalary(rs.getString("salary_range"));
+                         jobspecial.setJobTitle(rs.getString("job_title"));
                        // System.out.println("Record Found!");
                        // System.out.println("|"+id+"|"+j_id+"|"+exp+"|"+resp+"|"+sala+"|");
                          return jobspecial;

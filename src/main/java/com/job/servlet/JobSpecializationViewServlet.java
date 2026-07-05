@@ -17,29 +17,27 @@ public class JobSpecializationViewServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private JobSpecializationService jobSpecializationService;
-
     @Override
     public void init() {
         jobSpecializationService = new JobSpecializationService();
     }
-
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
 
-        int id = Integer.parseInt(
-                request.getParameter("id"));
+        int id = Integer.parseInt(request.getParameter("id"));
 
-        JobSpecialization jobSpecialization =
-                jobSpecializationService.getJobSpecializationById(id);
+        JobSpecialization jobSpecialization =jobSpecializationService.getJobSpecializationById(id);
 
-        request.setAttribute(
-                "jobSpecialization",
-                jobSpecialization);
+        request.setAttribute("jobSpecialization",jobSpecialization);
 
-        request.getRequestDispatcher(
-                "/jobspecialization/jobspecialization-view.jsp")
-                .forward(request, response);
+        String view=request.getParameter("view");
+        if("user".equalsIgnoreCase(view)) {
+        	request.getRequestDispatcher("/user/userjobspecialization-view.jsp")
+        			.forward(request, response);
+        }
+        else {
+        	request.getRequestDispatcher("/jobspecialization/jobspecialization-view.jsp")
+        			.forward(request, response);
+        }
     }
 }

@@ -24,10 +24,12 @@ public class CompanyAddServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
-
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
+        request.getRequestDispatcher("/company/company-form.jsp")
+               .forward(request, response);
+    }
+    @Override
+    protected void doPost(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
         Companies company = new Companies();
 
         company.setName(request.getParameter("name"));
@@ -38,13 +40,5 @@ public class CompanyAddServlet extends HttpServlet {
         companyService.addCompany(company);
 
         response.sendRedirect(request.getContextPath() + "/company/list");
-    }
-    @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
-
-        request.getRequestDispatcher("/company/company-form.jsp")
-               .forward(request, response);
     }
 }

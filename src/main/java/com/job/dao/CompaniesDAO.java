@@ -96,7 +96,6 @@ public class CompaniesDAO{
 			}
            
         return null;
-
     }
 
 
@@ -115,9 +114,7 @@ public class CompaniesDAO{
             int rows = ps.executeUpdate();
 
             return rows > 0;
-
             //System.out.print("Company Description Updated");
-
         }
         catch(SQLException e){
             e.printStackTrace();

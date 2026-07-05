@@ -17,19 +17,14 @@ public class JobRoleUpdateServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private JobRolesService jobRoleService;
-
     @Override
     public void init() {
         jobRoleService = new JobRolesService();
     }
-
     @Override
-    protected void doPost(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
 
         JobRoles jobRole = new JobRoles();
-
         jobRole.setId(Integer.parseInt(request.getParameter("id")));
         jobRole.setCid(Integer.parseInt(request.getParameter("companyId")));
         jobRole.setTitle(request.getParameter("title"));

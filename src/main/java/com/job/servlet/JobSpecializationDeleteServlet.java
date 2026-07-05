@@ -16,23 +16,14 @@ public class JobSpecializationDeleteServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private JobSpecializationService jobSpecializationService;
-
     @Override
     public void init() {
         jobSpecializationService = new JobSpecializationService();
     }
-
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
-
-        int id = Integer.parseInt(
-                request.getParameter("id"));
-
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
+        int id = Integer.parseInt(request.getParameter("id"));
         jobSpecializationService.deleteJobSpecialization(id);
-
-        response.sendRedirect(
-                request.getContextPath() + "/jobspecialization/list");
+        response.sendRedirect(request.getContextPath() + "/jobspecialization/list");
     }
 }

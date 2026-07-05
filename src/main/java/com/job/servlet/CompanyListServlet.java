@@ -25,15 +25,18 @@ public class CompanyListServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
 
         List<Companies> companies = companyService.getAllCompanies();
-
         request.setAttribute("companies", companies);
 
-        request.getRequestDispatcher("/company/company-list.jsp")
-                .forward(request, response);
+        String view = request.getParameter("view");
+        if ("user".equalsIgnoreCase(view)) {
+            request.getRequestDispatcher("/user/usercompany-list.jsp")
+                    .forward(request, response);
+        } else {
+            request.getRequestDispatcher("/company/company-list.jsp")
+                    .forward(request, response);
+        }
     }
 }

@@ -51,7 +51,7 @@ public class JobRolesDAO {
         		+ "FROM job_roles jr\r\n"
         		+ "INNER JOIN companies c\r\n"
         		+ "ON jr.company_id = c.id\r\n"
-        		+ "ORDER BY jr.id DESC;";
+        		+ "ORDER BY jr.id DESC";
         try (
             Connection con=DBConnection.getConnection();
             PreparedStatement ps=con.prepareStatement(sql);
@@ -69,7 +69,6 @@ public class JobRolesDAO {
                 jobrole.setDescription(rs.getString("description"));
                 jobrole.setIndustry(rs.getString("industry"));
                 jobrole.setLocation(rs.getString("location"));
-
                 jobrole.setCompanyName(rs.getString("company_name"));
                 jobrolesList.add(jobrole);
                // System.out.println("|"+id+"|"+c_id+"|"+title+"|"+desc+"|"+inds+"|"+loc+"|");

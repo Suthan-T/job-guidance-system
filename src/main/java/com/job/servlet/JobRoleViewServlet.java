@@ -17,24 +17,23 @@ public class JobRoleViewServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private JobRolesService jobRoleService;
-
     @Override
     public void init() {
         jobRoleService = new JobRolesService();
     }
-
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
 
         int id = Integer.parseInt(request.getParameter("id"));
-
         JobRoles jobRole = jobRoleService.getJobRoleById(id);
-
         request.setAttribute("jobRole", jobRole);
-
-        request.getRequestDispatcher("/jobrole/jobrole-view.jsp")
-                .forward(request, response);
+        String view = request.getParameter("view");
+        if ("user".equalsIgnoreCase(view)) {
+            request.getRequestDispatcher("/user/userjobrole-view.jsp")
+                   .forward(request, response);
+        } else {
+            request.getRequestDispatcher("/jobrole/jobrole-view.jsp")
+                   .forward(request, response);
+        }
     }
 }

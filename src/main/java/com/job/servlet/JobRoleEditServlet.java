@@ -21,27 +21,20 @@ public class JobRoleEditServlet extends HttpServlet {
 
     private JobRolesService jobRoleService;
     private CompaniesService companyService;
-
     @Override
     public void init() {
         jobRoleService = new JobRolesService();
         companyService = new CompaniesService();
     }
-
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
 
         int id = Integer.parseInt(request.getParameter("id"));
-
         JobRoles jobRole = jobRoleService.getJobRoleById(id);
 
         List<Companies> companies = companyService.getAllCompanies();
-
         request.setAttribute("jobRole", jobRole);
         request.setAttribute("companies", companies);
-
         request.getRequestDispatcher("/jobrole/jobrole-form.jsp")
                 .forward(request, response);
     }

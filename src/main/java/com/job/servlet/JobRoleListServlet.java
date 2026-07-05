@@ -18,22 +18,23 @@ public class JobRoleListServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private JobRolesService jobRoleService;
-
     @Override
     public void init() {
         jobRoleService = new JobRolesService();
     }
-
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
-
+    protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
         List<JobRoles> jobRoles = jobRoleService.getAllJobRoles();
 
         request.setAttribute("jobRoles", jobRoles);
 
-        request.getRequestDispatcher("/jobrole/jobrole-list.jsp")
-                .forward(request, response);
+        String view = request.getParameter("view");
+        if ("user".equalsIgnoreCase(view)) {
+            request.getRequestDispatcher("/user/userjobrole-list.jsp")
+                   .forward(request, response);
+        } else {
+            request.getRequestDispatcher("/jobrole/jobrole-list.jsp")
+                   .forward(request, response);
+        }
     }
 }

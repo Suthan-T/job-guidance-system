@@ -17,17 +17,12 @@ public class CompanyUpdateServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private CompaniesService companyService;
-
     @Override
     public void init() {
         companyService = new CompaniesService();
     }
-
     @Override
-   protected void doPost(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
-
+   protected void doPost(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
         Companies company = new Companies();
 
         company.setId(Integer.parseInt(request.getParameter("id")));
@@ -37,7 +32,6 @@ public class CompanyUpdateServlet extends HttpServlet {
         company.setHeadquarters(request.getParameter("headquarters"));
 
         companyService.updateCompany(company);
-
         response.sendRedirect(request.getContextPath() + "/company/list");
     }
 }
