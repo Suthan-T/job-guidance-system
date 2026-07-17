@@ -2,22 +2,28 @@ package com.job.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class DBConnection {
-    public static void main(String[] args){
-        String url="jdbc:postgresql://localhost:5432/job_guidance_system";
-        String username="postgres";
-        String password="Enter_your_password";
-       // String sql="SELECT * FROM job_roles";
 
-        try{
-            Connection con=DriverManager.getConnection(url,username,password);
-            System.out.println("Database Connected Successfully!");
+        private static final String url="jdbc:postgresql://localhost:5432/job_guidance_system";
+        private static final String username="postgres";
+        private static final String password="enter your password";
+
+        public static Connection getConnection(){
+            try{
+            	try {
+            	    Class.forName("org.postgresql.Driver"); // Force registration
+            	} catch (ClassNotFoundException e) {
+            	    e.printStackTrace();
+            	}
+
+                return DriverManager.getConnection(url,username,password);
+            }
+            catch(SQLException e){
+                e.printStackTrace();
+                return null;
+            }
         }
-        
-        catch(Exception e){
-            System.out.print("Connection Failed");
-            e.printStackTrace();
-        }
-    }
+
 }
